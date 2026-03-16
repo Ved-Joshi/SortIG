@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(194, 151, 97, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(143, 85, 53, 0.12), transparent 26%),
+    linear-gradient(to bottom, rgba(255, 251, 243, 1), rgba(248, 241, 231, 1));
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 99, 70, 0.35) transparent;
+}

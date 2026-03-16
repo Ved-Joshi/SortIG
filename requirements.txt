@@ -1,0 +1,11 @@
+google-genai
+supabase
+python-dotenv
+gradio
+fastapi
+uvicorn
+opencv-python
+playwright
+requests
+psycopg2-binary
+tenacity
