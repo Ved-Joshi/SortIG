@@ -1,4 +1,18 @@
-# SortIG Personal Multimodal RAG
+# SortIG — Multimodal RAG Search for Instagram Saved
+
+Search your Instagram Saved library by meaning, not scrolling: reels and posts are embedded natively (text, image, and video) with Gemini, summarized into structured descriptions, and indexed in Supabase pgvector for semantic retrieval and classification. Runs locally — FastAPI backend, Next.js dashboard.
+
+## Highlights
+
+- **Native multimodal embeddings** (`gemini-embedding-2-preview`) over text, image, and video — no OCR/transcript-only bottleneck.
+- **Dual-index retrieval**: a native media index plus a summary-first classification index, so search and auto-categorization use the signal each is best at.
+- **Chunk-level video understanding**: long reels are split with ffmpeg, each chunk summarized by Gemini, then synthesized into one structured summary.
+- **Fail-first summarization**: if Gemini can't produce a real media-based summary, the item stays retryable and the UI shows why — no silent downgrade to fallback text.
+- **Local-only by design**: your saved library and embeddings stay on your machine/Supabase project; ingestion attaches to your existing Chrome session via Playwright/CDP.
+
+Setup, architecture, and pipeline details below.
+
+---
 
 SortIG is now a local-only multimodal RAG app for your Instagram Saved library with:
 - a Python API on `http://127.0.0.1:8000`
